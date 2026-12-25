@@ -1,311 +1,283 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>CC: National Addresses</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
-		<!-- Wrapper -->
-			<div id="wrapper">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Address Ado | Chris Davis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Patterns in more than 50 million addresses">
+<link rel="icon" href="images/Logo2.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="name" href="index.html">Chris Davis</a>
+<nav aria-label="Main">
+<a href="workshop.html">Workshop</a>
+<a href="collections.html">Collections</a>
+<a href="directory.html" aria-current="true">Data</a>
+<a href="resume.html">Résumé</a>
+</nav>
+</div></header>
 
-				<!-- Header -->
-					<header id="header">
-						<div class="inner">
+<main id="main">
+<div class="wrap page">
+<article class="story">
+<h1>National Addresses</h1>
+<h2>Background</h2>
+<p> 
+The United States is one giant network of roads connecting residential and commercial properties. Millions of people every day drive from one location to another. A to B. Today very little thought goes in to the actual mapping of this route as A and B are searchable 
+through network-connected applications with significant algorithmic backends capable of finding the fastest route from A to B in milliseconds. A and B no longer need to be easily searchable on a map or organized in an intuitive numbering system. Without these constraints, how have we organized 
+the world around us through addresses? Are there patterns or hidden stories in the way we name where we live and work?
+</p>
+<p><span class="image rightB"><img src="images/web/national_addresses_1-map.webp" width="2000" height="1545" alt="" loading="lazy"></span>
+Data is compiled from the <a href="https://www.transportation.gov/gis/national-address-database">National Address Database</a> which currently contains over 78 million entries across more than 36 states. Unfortunately, not all data in select regions is publicly tabulated or available. Please see the map produced by the USDOT which details 
+which counties have provided data for this dataset. I encourage you to read through the database site; however if you don't, I think they concisely summarize exactly why such a database is important to maintain: <br>
+<blockquote>"Accurate and up-to-date addresses are critical to transportation safety and are a vital part of Next Generation 9-1-1. They are also essential for a broad range of government services, including mail delivery, permitting, and school siting..." </blockquote>							
 
-							<!-- Logo -->
-								<a href="index.html" class="logo">
-									<span class="symbol"><img src="images/Logo2.svg" alt="" /></span><span class="title">Chris Charts</span>
-								</a>
+</p>
+<h2>Data Processing</h2>
+<p>
+The first hurdle we encounter is that the csv (comma separated values) database download of choice is a nearly 30 GB large. 30 GB of text is a monstrous amount of text. Loading and manipulating this amount of data without specialized processes or intentional system design will be very slow. Safe to say the original file will not be contained within 
+the project's regular GitHub repository. <br>
+Before plotting anything, we should remove excess data that is not informative to us. The dataset contains 60 columns of data for all 78,078,347 individual addresses. This includes some duplicate data like the "StNam_Full" column which contains all of the data from 
+eight additional columns. For instance, East 10th Street is listed as StNam_Full, but it has St_PreDir of "East", St_Name of "10th", and St_PosTyp of "Street".	
+<br>
+After this processing is complete, the new filesize is only 6.1 GB. Still very large but a lot more manageable. 
+Another cleaning technique used was that any data entry with fewer than 60 segments of information was immediately excluded. This cut our number of entries from 78 million to 56 million. 
+Therefore, roughly 1/4 of the data provided may have been formatted incorrectly. Alternate dataset cleaning techniques could be used to attempt to map these rows to assumed columns, but given that the dataset already contains a subset of all overall addresses, excluding a few more 
+which were not properly formatted should not significantly change trends.
+</p>
+<hr />
+<h2> Street Names </h2>
+<p>
+In the 56 million or so addresses in the dataset, they are described by 1,133,644 unqiue street names. We can look at the most common street names by total addresses (<b>Figure A</b>) as well as the most common street names by number of distinct counties to have a street with this name (<b>Figure B</b>). There 
+are 1592 counties in this list for reference - so <i>Main Street</i> is present in almost 2/3 of all counties in the NAD.
+Some other quick descriptive facts about street names in this database:
+<li>The number of addresses per county on average is 35,003. </li>
+<li>The median is only 11,964 with the fewest being 1 and the most with 1,877,615. </li>
+<li>The number of distinct addresses per county road on average is 22.05 </li>
+<li>The median is only 8 with the fewest being 1 and the most with 10,613. In total there are 2,527,200 county-roads*</li>
+<br>
+* County-roads are defined as such where one road can only exist in one county. E.g, if elm street passes between two counties, it is counted once as elm street in county A and once in county B.
 
-							<!-- Nav -->
-								<nav>
-									<ul>
-										<li><a href="#menu">Menu</a></li>
-									</ul>
-								</nav>
+</p>
+<span class="image main"><img src="images/web/national_addresses_1.webp" width="2000" height="1000" alt="" loading="lazy"></span>
 
-						</div>
-					</header>
+<p>
+Looking through these two figures, a number of trends stand out to me. For one, most of the names can be categorized into just a few categories - see below for these categories (only <b> Figure A</b> included).
 
-				<!-- Menu -->
-					<nav id="menu">
-						<h2>Menu</h2>
-						<ul>
-							<li><a href="index.html">Home</a></li>
-							<li><a href="about.html">About</a></li>
-							<li><a href="directory.html">Directory</a></li>
-							<li><a href="resources.html">Resources</a></li>
-						</ul>
-					</nav>
+Streets (S) and Avenues (A) are abbreviated in the following. (S/A) indicates both street and avenue versions are present in the top indices.
+<div class="row">
+	<div class="col-2 col-12-medium">
+		<b>Grid/Ordinal</b>
+		<ul>
+			<li>Main S</li>
+			<li>Central Avenue</li>
+			<li>Center S</li>
+			<li>North S</li>
+			<li>(1, 2, 3, 4, 5, 6, 7) S</li>
+			<li>South S</li>
+			<li>West S</li>
+			<li>North 7th S</li>
+			<li>West (2, 3, 4, 5) S</li>
+			<li>East (2, 3, 4) S</li>
+			<li>5th A</li>
+		</ul>
+	</div>
+	<div class="col-2 col-12-medium">
+		<b>Historical</b>
+		<ul>
+			<li>(E/W/NA) Washington S/A</li>
+			<li>Lincoln S/A</li>
+			<li>Madison S/A</li>
+			<li>Franklin S</li>
+			<li>Jefferson S/A</li>
+			<li>Jackson S</li>
+			<li>Adams S</li>
+		</ul>
+	</div>
+	<div class="col-2 col-12-medium">
+		<b>Arboreal</b>
+		<ul>
+			<li>Elm S</li>
+			<li>Oak S</li>
+			<li>Maple S/A</li>
+			<li>Walnut S</li>
+			<li>Pine S</li>
+			<li>Chestnut S</li>
+			<li>Cedar S</li>
+			<li>Forest A</li>
+			<li>Locust S</li>
+		</ul>
+	</div>
+	<div class="col-2 col-12-medium">
+		<b>Geographic</b>
+		<ul>
+			<li>Park S/A</li>
+			<li>River Road</li>
+			<li>Ridge Road</li>
+			<li>Riverside Drive</li>
+			<li>Atlantic A</li>
+			<li>Lake S</li>
+			<li>Lakeview Drive</li>
+			<li>Meadow Lane</li>
+		</ul>
+	</div>
+	<div class="col-2 col-12-medium">
+		<b>Services</b>
+		<ul>
+			<li>Airport Road</li>
+			<li>Church S</li>
+			<li>Mill S</li>
+			<li>Market S</li>
+		</ul>
+	</div>
+	<div class="col-2 col-12-medium">
+		<b>Other</b>
+		<ul>
+			<li>High S</li>
+			<li>Broadway</li>
+			<li>State S</li>
+			<li>Grand A</li>
+			<li>Highland S</li>
+			<li>Spring S</li>
+			<li>Sunset Drive</li>
+			<li>Broad S</li>
+			<li>Broadway S</li>
+			<li>Union S</li>
+			<li>Circle Drive</li>
+			<li>Front S</li>
+			<li>Prospect S</li>
+		</ul>
+	</div>
+</div>
+</p>
+<p>
+Unsurprisingly, the most common name for both metric is <i>Main Street</i>. For total number of addresses, there are nearly 400,000 addresses in the NAD listed on some variant of Main Street. Intuitively, main streets are common 
+thoroughfares with residential and business buildings that are often multi-unit and stretch across wide urban areas. Some other standouts are just how many presidents and trees are represented in our naming system. Furthermore, <i>Streets</i> are far more common in both 
+top 75 lists than <i>Roads</i>, <i>Avenues</i>, <i>Drives</i>, and other combined. 
+</p>
+<p> 
+Comparing the two subplots, the first thing that stands out is the relative re-ordering of some of the "big" names. For instance, almost all of the traditionally urban <i>Avenues</i> are no longer present in <b>Figure B</b>. Instead there are 6 more <i>Drives</i> and 3 more <i>Roads</i> and other. 
+We also have a number of Streets that rose through the rankings and were not present on the first subplot but are now exceptionally common accross counties: Cherry Street (21st), Railroad Street (33), Hillcrest Drive (34), and more. The biggest human geography difference between these two subplots is that the first generally 
+prioritizes urban routes lined with multi-unit buildings whereas the second is population agnostic and has greater proportional representation from rural counties. In these counties, geographic and arboreal naming schemes appear to be more prevalent than some of the traditionally urban names which might be historical or ordinal.
 
-				<!-- Main -->
-					<div id="main">
-						<div class="inner">
-							<h1>National Addresses</h1>
-							<h2>Background</h2>
-							<p> 
-							The United States is one giant network of roads connecting residential and commercial properties. Millions of people every day drive from one location to another. A to B. Today very little thought goes in to the actual mapping of this route as A and B are searchable 
-							through network-connected applications with significant algorithmic backends capable of finding the fastest route from A to B in milliseconds. A and B no longer need to be easily searchable on a map or organized in an intuitive numbering system. Without these constraints, how have we organized 
-							the world around us through addresses? Are there patterns or hidden stories in the way we name where we live and work?
-							</p>
-							<p><span class="image rightB"><img src="images/national_addresses_1.jpg" alt="" /></span>
-							Data is compiled from the <a href="https://www.transportation.gov/gis/national-address-database">National Address Database</a> which currently contains over 78 million entries across more than 36 states. Unfortunately, not all data in select regions is publicly tabulated or available. Please see the map produced by the USDOT which details 
-							which counties have provided data for this dataset. I encourage you to read through the database site; however if you don't, I think they concisely summarize exactly why such a database is important to maintain: <br>
-							<blockquote>"Accurate and up-to-date addresses are critical to transportation safety and are a vital part of Next Generation 9-1-1. They are also essential for a broad range of government services, including mail delivery, permitting, and school siting..." </blockquote>							
-							
-							</p>
-							<h2>Data Processing</h2>
-							<p>
-							The first hurdle we encounter is that the csv (comma separated values) database download of choice is a nearly 30 GB large. 30 GB of text is a monstrous amount of text. Loading and manipulating this amount of data without specialized processes or intentional system design will be very slow. Safe to say the original file will not be contained within 
-							the project's regular GitHub repository. <br>
-							Before plotting anything, we should remove excess data that is not informative to us. The dataset contains 60 columns of data for all 78,078,347 individual addresses. This includes some duplicate data like the "StNam_Full" column which contains all of the data from 
-							eight additional columns. For instance, East 10th Street is listed as StNam_Full, but it has St_PreDir of "East", St_Name of "10th", and St_PosTyp of "Street".	
-							<br>
-							After this processing is complete, the new filesize is only 6.1 GB. Still very large but a lot more manageable. 
-							Another cleaning technique used was that any data entry with fewer than 60 segments of information was immediately excluded. This cut our number of entries from 78 million to 56 million. 
-							Therefore, roughly 1/4 of the data provided may have been formatted incorrectly. Alternate dataset cleaning techniques could be used to attempt to map these rows to assumed columns, but given that the dataset already contains a subset of all overall addresses, excluding a few more 
-							which were not properly formatted should not significantly change trends.
-							</p>
-							<hr />
-							<h2> Street Names </h2>
-							<p>
-							In the 56 million or so addresses in the dataset, they are described by 1,133,644 unqiue street names. We can look at the most common street names by total addresses (<b>Figure A</b>) as well as the most common street names by number of distinct counties to have a street with this name (<b>Figure B</b>). There 
-							are 1592 counties in this list for reference - so <i>Main Street</i> is present in almost 2/3 of all counties in the NAD.
-							Some other quick descriptive facts about street names in this database:
-							<li>The number of addresses per county on average is 35,003. </li>
-							<li>The median is only 11,964 with the fewest being 1 and the most with 1,877,615. </li>
-							<li>The number of distinct addresses per county road on average is 22.05 </li>
-							<li>The median is only 8 with the fewest being 1 and the most with 10,613. In total there are 2,527,200 county-roads*</li>
-							<br>
-							* County-roads are defined as such where one road can only exist in one county. E.g, if elm street passes between two counties, it is counted once as elm street in county A and once in county B.
-							
-							</p>
-							<span class="image main"><img src="images/national_addresses_1.png" alt="" /></span>
-							
-							<p>
-							Looking through these two figures, a number of trends stand out to me. For one, most of the names can be categorized into just a few categories - see below for these categories (only <b> Figure A</b> included).
-							
-							Streets (S) and Avenues (A) are abbreviated in the following. (S/A) indicates both street and avenue versions are present in the top indices.
-							<div class="row">
-								<div class="col-2 col-12-medium">
-									<b>Grid/Ordinal</b>
-									<ul>
-										<li>Main S</li>
-										<li>Central Avenue</li>
-										<li>Center S</li>
-										<li>North S</li>
-										<li>(1, 2, 3, 4, 5, 6, 7) S</li>
-										<li>South S</li>
-										<li>West S</li>
-										<li>North 7th S</li>
-										<li>West (2, 3, 4, 5) S</li>
-										<li>East (2, 3, 4) S</li>
-										<li>5th A</li>
-									</ul>
-								</div>
-								<div class="col-2 col-12-medium">
-									<b>Historical</b>
-									<ul>
-										<li>(E/W/NA) Washington S/A</li>
-										<li>Lincoln S/A</li>
-										<li>Madison S/A</li>
-										<li>Franklin S</li>
-										<li>Jefferson S/A</li>
-										<li>Jackson S</li>
-										<li>Adams S</li>
-									</ul>
-								</div>
-								<div class="col-2 col-12-medium">
-									<b>Arboreal</b>
-									<ul>
-										<li>Elm S</li>
-										<li>Oak S</li>
-										<li>Maple S/A</li>
-										<li>Walnut S</li>
-										<li>Pine S</li>
-										<li>Chestnut S</li>
-										<li>Cedar S</li>
-										<li>Forest A</li>
-										<li>Locust S</li>
-									</ul>
-								</div>
-								<div class="col-2 col-12-medium">
-									<b>Geographic</b>
-									<ul>
-										<li>Park S/A</li>
-										<li>River Road</li>
-										<li>Ridge Road</li>
-										<li>Riverside Drive</li>
-										<li>Atlantic A</li>
-										<li>Lake S</li>
-										<li>Lakeview Drive</li>
-										<li>Meadow Lane</li>
-									</ul>
-								</div>
-								<div class="col-2 col-12-medium">
-									<b>Services</b>
-									<ul>
-										<li>Airport Road</li>
-										<li>Church S</li>
-										<li>Mill S</li>
-										<li>Market S</li>
-									</ul>
-								</div>
-								<div class="col-2 col-12-medium">
-									<b>Other</b>
-									<ul>
-										<li>High S</li>
-										<li>Broadway</li>
-										<li>State S</li>
-										<li>Grand A</li>
-										<li>Highland S</li>
-										<li>Spring S</li>
-										<li>Sunset Drive</li>
-										<li>Broad S</li>
-										<li>Broadway S</li>
-										<li>Union S</li>
-										<li>Circle Drive</li>
-										<li>Front S</li>
-										<li>Prospect S</li>
-									</ul>
-								</div>
-							</div>
-							</p>
-							<p>
-							Unsurprisingly, the most common name for both metric is <i>Main Street</i>. For total number of addresses, there are nearly 400,000 addresses in the NAD listed on some variant of Main Street. Intuitively, main streets are common 
-							thoroughfares with residential and business buildings that are often multi-unit and stretch across wide urban areas. Some other standouts are just how many presidents and trees are represented in our naming system. Furthermore, <i>Streets</i> are far more common in both 
-							top 75 lists than <i>Roads</i>, <i>Avenues</i>, <i>Drives</i>, and other combined. 
-							</p>
-							<p> 
-							Comparing the two subplots, the first thing that stands out is the relative re-ordering of some of the "big" names. For instance, almost all of the traditionally urban <i>Avenues</i> are no longer present in <b>Figure B</b>. Instead there are 6 more <i>Drives</i> and 3 more <i>Roads</i> and other. 
-							We also have a number of Streets that rose through the rankings and were not present on the first subplot but are now exceptionally common accross counties: Cherry Street (21st), Railroad Street (33), Hillcrest Drive (34), and more. The biggest human geography difference between these two subplots is that the first generally 
-							prioritizes urban routes lined with multi-unit buildings whereas the second is population agnostic and has greater proportional representation from rural counties. In these counties, geographic and arboreal naming schemes appear to be more prevalent than some of the traditionally urban names which might be historical or ordinal.
-							
-							
-							
-							
-							</p>
-							<p><span class="image leftB"><img src="images/national_addresses_2.png" alt="" /></span>
-							Let's now take a look at the most populous single streets in this database. To make this distinction, we will sum every address per single road in each county. The results are shown in <b> Figure C </b>. Some of these results are relatively surprising to me.
-							I would have assumed the figure would be dominated by Manhatten streets as the tall buildings would contain a large number of addresses. However, it appears as though no Manhattan streets are on the top 25 (The NY Main street is a very long thoroughfare in Buffalo, not NYC).
-							Instead of being NY-dominated, this is a good representation of some of the longest continuous roads in major urban centers. </p><p>
-							Places 1, 3, 7, and 17 are streets that cut through almost the entirety of Washington DC and are lined by large multi-unit buildings. 14/25 are located in Maricopa County, AZ (Phoenix Metro Area). Phoenix is notorious for its grid layout and these major roads run uninterrupted through an area home to over 5 million residents.
-							High Street in OH is the principal road of Columbus, as is Congress Street in Portland Maine. Atlantic Avenue in Virginia Beach is 3 miles of condominiums, and Old Hickory Avenue encircles Nashville TN. It even has its own <a href="https://en.wikipedia.org/wiki/Old_Hickory_Boulevard">Wikipedia page</a>. 
-							Rfd in Lake County, IL is a little bit of a mystery to me. It could be a transcription or data entry error, or it could be actual addresses designated as a byproduct of an old USPS service: <a href="https://en.wikipedia.org/wiki/Rural_Free_Delivery">Rural Free Delivery</a>.  
-							</p>
-							
-							<p><span class="image rightB"><img src="images/national_addresses_3.png" alt="" /></span>
-							Another fun gimmick we can look at is the length of street names - mainly the longest ones. The first thing I discovered is that Ohio has a tendency to be obnoxious... After a little additional processing to remove Interstates, Highways, and "United States Routes", <b> Figure D</b> is the result. 
-							Had we kept some of these keywords, the figure would be dominated by Ohio's circumlocutory interstates and underpasses like "Interstate 270 South And United States Route 33 Underpass". In fact, out of the 250 "true" longest street names in the dataset, 187 are in Franklin County, OH, and 211 are in OH (~85%).
-							<p></p>
-							There aren't too many trends in this list, but a couple might be Reverends & Redundancy. 1/5th of these names include some form of Dr. Martin Luther King Jr, and another is named after Pastor Jerome Jackson Senior. Buttermilk Falls Primitive Walking Trl Trail, North/South Black Canyon Access Road Access Road, and Panther Mountain Drive Extension Extension are all 
-							overtly redundant by using their street suffix twice. Route 695 Southbound To Route 695 Northbound is an egregious way to say "Route 695". <br>
-							My personal favorite is East Morgan Ave - East Of Taco Bell Avenue.
-							</p>
-							
-							<hr />
-							<h2> Street Suffixes </h2>
-							<p>
-							One curiosity gained while looking at the most common street names in this data set is the decision regarding street suffix, e.g., Street, Road, Lane, Boulevard, etc.
-							Why is Dogwood Lane more common than Dogwood Drive which is more common than Dogwood Street or Avenue? How are these decided? For many I'm not sure if we will ever have a definitive answer. However, I have some couple plausible theories. I speculate that certain 
-							road names become more common and that contributes to a snowball effect where a name sounds better in the way it has been written before rather than deviate and create something new. Alternatively, the same underlying subconcious around naming might be consistent across time and geography contributing to independent 
-							"namers" converging on the same name. For example: River Road feels more natural than River Street or River Boulevard.
-							There are pieces online that give more historical and utilitarian meaning for each suffix:
-							<a href="https://steamboatagent.com/whats-the-difference-between-an-ave-rd-st-ln-dr-way-pl-blvd-etc/">Steamboat Agent</a> & 
-							<a href="https://99percentinvisible.org/article/beyond-streets-avenues-simple-visual-guide-different-types-roads/">Visual Guide to Roads</a>.
-							Summarizing, these sources describe our target suffixes as:
-							<li><i>Road</i>: general classification, or any route connecting two points </li>
-							<li><i>Street</i>: usually urban, often E-W, has buildings on both sides, perpendicular to avenues </li>
-							<li><i>Drive</i>: contoured, winding road shaped by natural environments, rooted in history of cattle drives </li>
-							<li><i>Avenue</i>: usually urban, often N-S, may have trees on one side, perpendicular to streets </li>
-							<li><i>Lane</i>: narrow, often rural </li>
-							<li><i>Court</i>: ends in a circle, cul de sac, or loop</li>
-							<li><i>Circle</i>: encircles an area</li>
-							</p>
-							<p>
-							Based on the resources, it seems that different regions may have different suffix prevalencies depending on original or current land usage. The following plot shows the 8 most common suffixes (by counties containing at least 1 road with that suffix) across the NAD geographic region. 
-							Please use the button in the top left to select between suffix and scroll or move around as needed. Heatmap data represents the decimal proportion of roads within that county which use that suffix. For example, St Louis County, MN (very North) has 4901 registered roads in the database, roughly 40% of them are terminated by "Road".
-							If that value were > 50% it would stay the same shade of blue for all values. Some counties are either very red or very blue - often because they only have 1 registered road in this database and that road either matches (1) the selected suffix or doesn't (0).
-							
-							</p>
-							<iframe src="national_addresses_inline1.html" width="100%" height="600" style="border:none;"></iframe>
 
-							<p>
-							Let's look through each of these to see how they match up with the previously written descriptions. 
-							<li><i>Road</i>: Widespread across the region, very abundant in MT, NY, TN, AR, ME, VT. Seems to be a catch-all. </li>
-							<li><i>Street</i>: Exceptionally abundant in IA, KS, NE, ND, and WI. Not very urban like suggested. However, still quite common in the NYC counties & DC</li>
-							<li><i>Drive</i>: Consistent ~15-25% usage throughout Appalachia and AZ. Appalachia makes sense given the winding hills of the region. </li>
-							<li><i>Avenue</i>: IA & ND love avenues to go with their streets. Very common in the Bronx as well as a fewer other scattered counties. </li>
-							<li><i>Lane</i>: Common in Western MT, and TN, NC, VA, and AR. Likely states to have narrow winding rural roads. </li>
-							<li><i>Court</i>: Common around suburban metro areas: Chicago/Milwaukee, Raleigh, Nashville, Minneapolis, and Richmond. </li>
-							<li><i>Circle</i>: Limited usage outside of Elbert CO, and Rich UT. Indicates rare but consistent usage across the counties depicted</li>
-							</p><p>
-							Overall, most of these suffix descriptions seemed to match their geographic distributions besides the abundance of streets and avenues in some of the farming states like ND and IA.
-							Undefined are all the unlisted, undocumented, or not present suffixes. For isntace, Broadway has no suffix.
-							Included in the Github repository is a separated dataframe containing this data without all 55 million rows if you want to look through it yourself. Every row represents one suffix-county pairing and the count column indicates the number of routes in this county which contain this suffix. 
-							274 suffixes are listed - I encourage you to look for patterns in the ~266 not mentioned.
-							
-							Some notable observations from skimming through the csv:
-							<li><i>Alcove</i> is only used in 2 counties, both in MN but is present in 104 streets in those two counties. Cove is vastly more common.</li>
-							<li><i>Circulo</i> is used once in this dataset in Mohave, AZ as the Spanish variant of Circle. <i>Entrada</i> is also used only once... in Pottawattamie, IA.</li>
-							<li><i>Garth</i> is another regional name - only present in 16 routes in MD. A <a href="https://en.wikipedia.org/wiki/Garth_(name)">garth</a> is "an enclosed quadrangle or yard, especially one surrounded by a cloister."</li>
-							<li><i>Stravenue</i> is used 38 times in NM and AZ with 35/38 of those routes in Pima, AZ. This is quite the cop-out of a suffix if you ask me.</li>
-							<li><i>Throughway</i> is spelled as such unless you are in East Baton Rouge Parish, LA in which case it is <i>Thruway</i></li>
-							</p>
 
-							<hr />
-							<h2>Numbering</h2>
-							<p>
-							Street names are only one portion of our overall address, let's now look at the 110,737 unique house numbers. Are there any trends you might be able to predict before looking at figures?
-							</p>
-							<span class="image main"><img src="images/national_addresses_4.png" alt="" /></span>
-							<p>
-							In <b>Figure E </b> we can see the occurence of house numbers 1-99. Looking at this data a few observations stand out:
-							<li> 10 is our favorite address, with general preference decreasing up to 99</li>
-							<li> We prefer to number addresses in multiples of 5 (and 10 of course)</li>
-							<li> 13 is still taboo for numbering</li>
-							<br>
-							Let's extend this data through 499 and see if the trends continue.
-							</p>
-							<span class="image main"><img src="images/national_addresses_5.png" alt="" /></span>
-							<p>
-							Yep. The trend does continue for the most part with the obvious addition that with every 100 numbers the frequency jumps up again. Why might this happen? Are communities starting house numbers at 300 and counting up or incrementing by 5? 
-							Hard to be certain from the data alone, but one hypothesis is that just as communities prefer to number in multiples of 5 and 10, they are even more preferential toward multiples of 100. This would mean there are a lot of extra zeros on envelopes shipped around the US. 
-							Let me know if you have other theories about why these patterns exist in our addresses.
-							</p>
-							
-							<h2>Links</h2>
-							<ul>
-								<li><a href="https://www.transportation.gov/gis/national-address-database">National Address Database</a></li>
-							</ul>
-						</div>
-					</div>
 
-				<!-- Footer -->
-					<div id="footer-container"></div>
+</p>
+<p><span class="image leftB"><img src="images/web/national_addresses_2.webp" width="2000" height="2250" alt="" loading="lazy"></span>
+Let's now take a look at the most populous single streets in this database. To make this distinction, we will sum every address per single road in each county. The results are shown in <b> Figure C </b>. Some of these results are relatively surprising to me.
+I would have assumed the figure would be dominated by Manhatten streets as the tall buildings would contain a large number of addresses. However, it appears as though no Manhattan streets are on the top 25 (The NY Main street is a very long thoroughfare in Buffalo, not NYC).
+Instead of being NY-dominated, this is a good representation of some of the longest continuous roads in major urban centers. </p><p>
+Places 1, 3, 7, and 17 are streets that cut through almost the entirety of Washington DC and are lined by large multi-unit buildings. 14/25 are located in Maricopa County, AZ (Phoenix Metro Area). Phoenix is notorious for its grid layout and these major roads run uninterrupted through an area home to over 5 million residents.
+High Street in OH is the principal road of Columbus, as is Congress Street in Portland Maine. Atlantic Avenue in Virginia Beach is 3 miles of condominiums, and Old Hickory Avenue encircles Nashville TN. It even has its own <a href="https://en.wikipedia.org/wiki/Old_Hickory_Boulevard">Wikipedia page</a>. 
+Rfd in Lake County, IL is a little bit of a mystery to me. It could be a transcription or data entry error, or it could be actual addresses designated as a byproduct of an old USPS service: <a href="https://en.wikipedia.org/wiki/Rural_Free_Delivery">Rural Free Delivery</a>.  
+</p>
 
-			</div>
+<p><span class="image rightB"><img src="images/web/national_addresses_3.webp" width="2000" height="2043" alt="" loading="lazy"></span>
+Another fun gimmick we can look at is the length of street names - mainly the longest ones. The first thing I discovered is that Ohio has a tendency to be obnoxious... After a little additional processing to remove Interstates, Highways, and "United States Routes", <b> Figure D</b> is the result. 
+Had we kept some of these keywords, the figure would be dominated by Ohio's circumlocutory interstates and underpasses like "Interstate 270 South And United States Route 33 Underpass". In fact, out of the 250 "true" longest street names in the dataset, 187 are in Franklin County, OH, and 211 are in OH (~85%).
+<p></p>
+There aren't too many trends in this list, but a couple might be Reverends & Redundancy. 1/5th of these names include some form of Dr. Martin Luther King Jr, and another is named after Pastor Jerome Jackson Senior. Buttermilk Falls Primitive Walking Trl Trail, North/South Black Canyon Access Road Access Road, and Panther Mountain Drive Extension Extension are all 
+overtly redundant by using their street suffix twice. Route 695 Southbound To Route 695 Northbound is an egregious way to say "Route 695". <br>
+My personal favorite is East Morgan Ave - East Of Taco Bell Avenue.
+</p>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script>
-				// Dynamically load the footer
-				document.addEventListener("DOMContentLoaded", () => {
-					fetch("footer.html")
-						.then(response => {
-							if (!response.ok) throw new Error(`Failed to load footer: ${response.statusText}`);
-							return response.text();
-						})
-						.then(data => {document.getElementById("footer-container").innerHTML = data;}).catch(error => console.error(error));
-				});
-			</script>
+<hr />
+<h2> Street Suffixes </h2>
+<p>
+One curiosity gained while looking at the most common street names in this data set is the decision regarding street suffix, e.g., Street, Road, Lane, Boulevard, etc.
+Why is Dogwood Lane more common than Dogwood Drive which is more common than Dogwood Street or Avenue? How are these decided? For many I'm not sure if we will ever have a definitive answer. However, I have some couple plausible theories. I speculate that certain 
+road names become more common and that contributes to a snowball effect where a name sounds better in the way it has been written before rather than deviate and create something new. Alternatively, the same underlying subconcious around naming might be consistent across time and geography contributing to independent 
+"namers" converging on the same name. For example: River Road feels more natural than River Street or River Boulevard.
+There are pieces online that give more historical and utilitarian meaning for each suffix:
+<a href="https://steamboatagent.com/whats-the-difference-between-an-ave-rd-st-ln-dr-way-pl-blvd-etc/">Steamboat Agent</a> & 
+<a href="https://99percentinvisible.org/article/beyond-streets-avenues-simple-visual-guide-different-types-roads/">Visual Guide to Roads</a>.
+Summarizing, these sources describe our target suffixes as:
+<li><i>Road</i>: general classification, or any route connecting two points </li>
+<li><i>Street</i>: usually urban, often E-W, has buildings on both sides, perpendicular to avenues </li>
+<li><i>Drive</i>: contoured, winding road shaped by natural environments, rooted in history of cattle drives </li>
+<li><i>Avenue</i>: usually urban, often N-S, may have trees on one side, perpendicular to streets </li>
+<li><i>Lane</i>: narrow, often rural </li>
+<li><i>Court</i>: ends in a circle, cul de sac, or loop</li>
+<li><i>Circle</i>: encircles an area</li>
+</p>
+<p>
+Based on the resources, it seems that different regions may have different suffix prevalencies depending on original or current land usage. The following plot shows the 8 most common suffixes (by counties containing at least 1 road with that suffix) across the NAD geographic region. 
+Please use the button in the top left to select between suffix and scroll or move around as needed. Heatmap data represents the decimal proportion of roads within that county which use that suffix. For example, St Louis County, MN (very North) has 4901 registered roads in the database, roughly 40% of them are terminated by "Road".
+If that value were > 50% it would stay the same shade of blue for all values. Some counties are either very red or very blue - often because they only have 1 registered road in this database and that road either matches (1) the selected suffix or doesn't (0).
 
-	</body>
+</p>
+<iframe loading="lazy" title="Interactive chart" src="national_addresses_inline1.html" width="100%" height="600" style="border:none;"></iframe>
+
+<p>
+Let's look through each of these to see how they match up with the previously written descriptions. 
+<li><i>Road</i>: Widespread across the region, very abundant in MT, NY, TN, AR, ME, VT. Seems to be a catch-all. </li>
+<li><i>Street</i>: Exceptionally abundant in IA, KS, NE, ND, and WI. Not very urban like suggested. However, still quite common in the NYC counties & DC</li>
+<li><i>Drive</i>: Consistent ~15-25% usage throughout Appalachia and AZ. Appalachia makes sense given the winding hills of the region. </li>
+<li><i>Avenue</i>: IA & ND love avenues to go with their streets. Very common in the Bronx as well as a fewer other scattered counties. </li>
+<li><i>Lane</i>: Common in Western MT, and TN, NC, VA, and AR. Likely states to have narrow winding rural roads. </li>
+<li><i>Court</i>: Common around suburban metro areas: Chicago/Milwaukee, Raleigh, Nashville, Minneapolis, and Richmond. </li>
+<li><i>Circle</i>: Limited usage outside of Elbert CO, and Rich UT. Indicates rare but consistent usage across the counties depicted</li>
+</p><p>
+Overall, most of these suffix descriptions seemed to match their geographic distributions besides the abundance of streets and avenues in some of the farming states like ND and IA.
+Undefined are all the unlisted, undocumented, or not present suffixes. For isntace, Broadway has no suffix.
+Included in the Github repository is a separated dataframe containing this data without all 55 million rows if you want to look through it yourself. Every row represents one suffix-county pairing and the count column indicates the number of routes in this county which contain this suffix. 
+274 suffixes are listed - I encourage you to look for patterns in the ~266 not mentioned.
+
+Some notable observations from skimming through the csv:
+<li><i>Alcove</i> is only used in 2 counties, both in MN but is present in 104 streets in those two counties. Cove is vastly more common.</li>
+<li><i>Circulo</i> is used once in this dataset in Mohave, AZ as the Spanish variant of Circle. <i>Entrada</i> is also used only once... in Pottawattamie, IA.</li>
+<li><i>Garth</i> is another regional name - only present in 16 routes in MD. A <a href="https://en.wikipedia.org/wiki/Garth_(name)">garth</a> is "an enclosed quadrangle or yard, especially one surrounded by a cloister."</li>
+<li><i>Stravenue</i> is used 38 times in NM and AZ with 35/38 of those routes in Pima, AZ. This is quite the cop-out of a suffix if you ask me.</li>
+<li><i>Throughway</i> is spelled as such unless you are in East Baton Rouge Parish, LA in which case it is <i>Thruway</i></li>
+</p>
+
+<hr />
+<h2>Numbering</h2>
+<p>
+Street names are only one portion of our overall address, let's now look at the 110,737 unique house numbers. Are there any trends you might be able to predict before looking at figures?
+</p>
+<span class="image main"><img src="images/web/national_addresses_4.webp" width="2000" height="495" alt="" loading="lazy"></span>
+<p>
+In <b>Figure E </b> we can see the occurence of house numbers 1-99. Looking at this data a few observations stand out:
+<li> 10 is our favorite address, with general preference decreasing up to 99</li>
+<li> We prefer to number addresses in multiples of 5 (and 10 of course)</li>
+<li> 13 is still taboo for numbering</li>
+<br>
+Let's extend this data through 499 and see if the trends continue.
+</p>
+<span class="image main"><img src="images/web/national_addresses_5.webp" width="2000" height="491" alt="" loading="lazy"></span>
+<p>
+Yep. The trend does continue for the most part with the obvious addition that with every 100 numbers the frequency jumps up again. Why might this happen? Are communities starting house numbers at 300 and counting up or incrementing by 5? 
+Hard to be certain from the data alone, but one hypothesis is that just as communities prefer to number in multiples of 5 and 10, they are even more preferential toward multiples of 100. This would mean there are a lot of extra zeros on envelopes shipped around the US. 
+Let me know if you have other theories about why these patterns exist in our addresses.
+</p>
+
+<h2>Links</h2>
+<ul>
+	<li><a href="https://www.transportation.gov/gis/national-address-database">National Address Database</a></li>
+</ul>
+</article>
+<h2 style="margin:56px 0 20px">Other data projects</h2>
+<div class="light"><div class="studies">
+<a href="cooking_network.html"><img src="images/web/recipe_statistics_bg.webp" width="480" height="480" alt="" loading="lazy"><span><b>Cooking Network</b><small>How ingredients connect across 230,000 recipes</small></span></a>
+<a href="reef_fish.html"><img src="images/web/Reef_fish_bg.webp" width="480" height="480" alt="" loading="lazy"><span><b>Reef Fish</b><small>Fish ecology and diversity in the Florida Reef Tract</small></span></a>
+<a href="letter_games.html"><img src="images/web/letter_games_bg.webp" width="480" height="481" alt="" loading="lazy"><span><b>Letter Games</b><small>Five-letter words and the design of a hit game</small></span></a>
+<a hidden href="national_addresses.html"><img src="images/web/national_addresses_bg.webp" width="480" height="480" alt="" loading="lazy"><span><b>Address Ado</b><small>Patterns in more than 50 million addresses</small></span></a>
+<a href="consumer_reports.html"><img src="images/web/consumer_reports_bg.webp" width="480" height="480" alt="" loading="lazy"><span><b>Consumer Safety Report</b><small>Which products send people to the ER, by age</small></span></a>
+<a href="statistical_arbitrage.html"><img src="images/web/statistical_arbitrage_bg.webp" width="480" height="480" alt="" loading="lazy"><span><b>Statistical Arbitrage</b><small>Pairs trading and time series, explained</small></span></a>
+</div></div>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+<span>© Chris Davis</span>
+<a href="mailto:chrisdavis367@gmail.com">Email</a>
+<a href="https://github.com/ChrisDavis21">GitHub</a>
+</div></footer>
+</body>
 </html>
