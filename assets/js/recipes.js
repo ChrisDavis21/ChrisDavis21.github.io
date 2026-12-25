@@ -3,7 +3,7 @@
   var box = document.querySelector('.find');
   var input = document.getElementById('find');
   var found = document.getElementById('found');
-  var plates = document.querySelector('.plates');
+  var jump = document.querySelector('.jump');
   var sections = document.querySelectorAll('.index section');
 
   // Lower case, with accents removed, so "jalapeno" finds "jalapeño".
@@ -24,7 +24,7 @@
       section.hidden = !shown;
       count += shown;
     });
-    plates.hidden = words.length > 0;
+    jump.hidden = words.length > 0;
     found.textContent = !words.length ? '' : !count ? 'No recipes match. Try a single ingredient.' : count === 1 ? '1 recipe' : count + ' recipes';
   }
 
