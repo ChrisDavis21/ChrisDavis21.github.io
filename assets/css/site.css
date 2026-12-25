@@ -57,7 +57,7 @@ h3{font-size:20px;font-weight:700}
 .cv{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
 .cv p{margin:8px 0 0;max-width:56ch}
 
-/* Recipe photos: home and recipes.html */
+/* Recipe photos: home */
 .plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin-bottom:64px}
 .plates[hidden]{display:none}
 .plates a{color:var(--ink);text-decoration:none}.plates a:hover h3{color:var(--blue)}
