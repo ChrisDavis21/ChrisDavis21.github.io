@@ -5,7 +5,6 @@ File names are guesses from the photos. Rename them if they are wrong.
 
 | Photo | Original | Recipe |
 |---|---|---|
-| braised_meat_sweet_potato_mash.webp | IMG_7019 | Braised Short Rib, needed. Already shown in `.plates` in `recipes.html` as "Recipe to come", so turn that entry into a link. |
 
 ## To add one
 
