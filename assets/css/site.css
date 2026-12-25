@@ -51,6 +51,8 @@ h3{font-size:20px;font-weight:700}
 .studies img{width:104px;height:84px;object-fit:cover;flex:none}
 .studies b{font-size:18px}.studies small{display:block;font-size:15px;color:var(--soft)}.dark .studies small{color:#c4c8cd}
 .light .studies a{color:var(--ink)}
+.dlede{margin:-8px 0 28px;max-width:60ch;color:#c4c8cd;font-size:18px}
+.more{margin-top:48px;border-top:1px solid var(--line)}.more summary{padding:16px 0;font-weight:600;font-size:19px;cursor:pointer}.more summary:hover{color:var(--blue)}
 .btn{display:inline-block;background:var(--blue);color:#fff;padding:12px 22px;font-weight:600;text-decoration:none}.btn:hover{background:var(--ink);color:#fff}
 .cv{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
 .cv p{margin:8px 0 0;max-width:56ch}
