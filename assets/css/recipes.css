@@ -5,7 +5,6 @@
 .find label{display:block;font-weight:600;margin-bottom:8px}
 .find input{width:100%;max-width:480px;min-height:48px;padding:10px 14px;border:1px solid var(--soft);border-radius:0;background:var(--paper);color:var(--ink);font:inherit}
 .find p{margin:8px 0 0;min-height:1.55em}
-.plates p{margin:2px 0 0;font-size:16px}
 .index{columns:3 260px;column-gap:40px}
 .index section{break-inside:avoid;padding-bottom:36px}
 .index h2{font-size:22px;padding-bottom:10px}
