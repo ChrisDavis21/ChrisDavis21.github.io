@@ -31,7 +31,7 @@
 .dressings{columns:3 280px;column-gap:48px;background:var(--paper);padding:clamp(22px,4vw,52px)}
 .dressings section{break-inside:avoid;padding-bottom:32px}
 .dressings h2{font-size:22px;margin-bottom:10px}
-.more{margin-top:56px}
+.recipe~.more,.dressings~.more{margin-top:56px;padding-top:0;border-top:0}
 
 @media(max-width:720px){
 .recipe{grid-template-columns:minmax(0,1fr);gap:36px}
