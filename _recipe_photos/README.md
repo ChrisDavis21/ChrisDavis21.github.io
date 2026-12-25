@@ -8,7 +8,6 @@ File names are guesses from the photos. Rename them if they are wrong.
 | braised_meat_sweet_potato_mash.webp | IMG_7019 | needed |
 | chicken_mac_and_cheese.webp | IMG_5993 | needed |
 | cinnamon_muffins.webp | IMG_5500 | needed |
-| steak_salad_with_peanuts.webp | IMG_5494 | needed |
 
 ## To add one
 
