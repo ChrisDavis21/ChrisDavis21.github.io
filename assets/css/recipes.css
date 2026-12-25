@@ -1,16 +1,10 @@
 /* Recipes: used with site.css on recipes.html and every recipes_*.html page */
-@media(max-width:600px){.top nav{flex-wrap:wrap;gap:0 10px;font-size:15px}}
 
 /* All recipes */
 .find{margin-bottom:36px}.find[hidden]{display:none}
 .find label{display:block;font-weight:600;margin-bottom:8px}
 .find input{width:100%;max-width:480px;min-height:48px;padding:10px 14px;border:1px solid var(--soft);border-radius:0;background:var(--paper);color:var(--ink);font:inherit}
 .find p{margin:8px 0 0;min-height:1.55em}
-.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin-bottom:64px}
-.plates[hidden]{display:none}
-.plates a{color:var(--ink);text-decoration:none}.plates a:hover h3{color:var(--blue)}
-.plates img{width:100%;aspect-ratio:1;object-fit:cover}
-.plates h3{margin-top:12px;font-size:18px}
 .index{columns:3 260px;column-gap:40px}
 .index section{break-inside:avoid;padding-bottom:36px}
 .index h2{font-size:22px;padding-bottom:10px}
@@ -39,7 +33,6 @@
 .dressings h2{font-size:22px;margin-bottom:10px}
 .more{margin-top:56px}
 
-@media(max-width:900px){.plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;margin-bottom:48px}}
 @media(max-width:720px){
 .recipe{grid-template-columns:minmax(0,1fr);gap:36px}
 .recipe,.dressings{margin-inline:calc(-1*clamp(20px,4vw,56px));padding-inline:clamp(20px,4vw,56px)}
